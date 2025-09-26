@@ -1,6 +1,7 @@
 """Callback handlers for Telegram bot inline keyboards"""
 
 import logging
+from datetime import datetime
 from telegram import Update, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
 
@@ -42,7 +43,12 @@ class CallbackHandlers:
     async def handle_callback(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Main callback handler dispatcher"""
         query = update.callback_query
-        await query.answer()
+        
+        try:
+            await query.answer()
+        except Exception as e:
+            logger.warning(f"Failed to answer callback query: {e}")
+            # Continue processing even if answer fails
         
         try:
             callback_data = query.data
@@ -237,7 +243,8 @@ class CallbackHandlers:
     async def handle_logs_callback(self, query: CallbackQuery) -> None:
         """Handle logs button callback"""
         try:
-            logs_text = """
+            current_time = datetime.now().strftime('%H:%M:%S')
+            logs_text = f"""
 📋 *VMSS Activity Logs*
 
 🔄 *Recent Activities:*
@@ -250,6 +257,8 @@ class CallbackHandlers:
 • Autoscaling: ✅ Enabled  
 • Health Monitoring: ✅ Active
 • Load Balancer: ✅ Healthy
+
+🕐 *Cập nhật: {current_time}*
 
 💡 Để xem logs chi tiết, truy cập Azure Portal
             """

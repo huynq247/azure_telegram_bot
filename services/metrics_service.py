@@ -226,7 +226,7 @@ class MetricsService:
             autoscale_name = self.config.demo.autoscale_name
             
             autoscale_settings = self.azure_service.monitor_client.autoscale_settings.get(
-                resource_group_name=self.resource_group,
+                resource_group_name=self._get_current_resource_group(),
                 autoscale_setting_name=autoscale_name
             )
             

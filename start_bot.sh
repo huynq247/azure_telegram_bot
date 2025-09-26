@@ -85,7 +85,7 @@ start_bot() {
     
     # Start bot with logging
     cd "$SCRIPT_DIR"
-    python3 bot.py 2>&1 | tee "$LOG_FILE"
+    python3 main.py 2>&1 | tee "$LOG_FILE"
 }
 
 # Start monitoring service in background
@@ -117,7 +117,7 @@ stop_services() {
     fi
     
     # Kill bot processes
-    pkill -f "python3 bot.py" || true
+    pkill -f "python3 main.py" || true
     
     log_info "Services stopped"
 }
@@ -127,7 +127,7 @@ show_status() {
     log_info "Service Status:"
     
     # Check bot process
-    if pgrep -f "python3 bot.py" > /dev/null; then
+    if pgrep -f "python3 main.py" > /dev/null; then
         echo "✅ Bot: Running"
     else
         echo "❌ Bot: Stopped"
